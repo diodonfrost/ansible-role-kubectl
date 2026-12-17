@@ -3,7 +3,7 @@
   hosts: all
   tasks:
     - name: Linux | Kubectl should be functionnal
-      ansible.builtin.command: kubectl help
+      ansible.builtin.command: kubectl version --client
       register: kubectl_result
 
     - name: Linux | Verify commands outputs
@@ -11,3 +11,12 @@
         that:
           - kubectl_result.rc == 0
         success_msg: "All tests passed"
+      when: lookup('env', 'kubectl_version') == "latest"
+
+    - name: Linux | Verify commands outputs
+      ansible.builtin.assert:
+        that:
+          - kubectl_result.rc == 0
+          - lookup('env', 'kubectl_version') in kubectl_result.stdout
+        success_msg: "All tests passed"
+      when: lookup('env', 'kubectl_version') != "latest"
