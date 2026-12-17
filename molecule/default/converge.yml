@@ -3,3 +3,4 @@
   hosts: all
   roles:
     - role: diodonfrost.kubectl
+      kubectl_version: "{{ lookup('env', 'kubectl_version') | default('latest', true) }}"

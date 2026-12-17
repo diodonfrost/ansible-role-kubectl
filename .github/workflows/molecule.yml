@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    name: ${{ matrix.image }}
+    name: ${{ matrix.image }} kubectl ${{ matrix.kubectl_version }}
     runs-on: ubuntu-latest
     env:
       docker_namespace: ghcr.io/diodonfrost
@@ -28,6 +28,11 @@ jobs:
           - opensuse:16.0
           - archlinux:latest
           - alpine:latest
+        kubectl_version:
+          - v1.38.0
+        include:
+          - image: ubuntu:26.04
+            kubectl_version: latest
 
     steps:
       - name: Checkout repository
@@ -48,9 +53,11 @@ jobs:
         env:
           namespace: ${{ env.docker_namespace }}
           image: ansible-${{ matrix.image }}
+          kubectl_version: ${{ matrix.kubectl_version }}
 
       - name: Test Ansible role with check_mode enable
         run: molecule check
         env:
           namespace: ${{ env.docker_namespace }}
           image: ansible-${{ matrix.image }}
+          kubectl_version: ${{ matrix.kubectl_version }}
