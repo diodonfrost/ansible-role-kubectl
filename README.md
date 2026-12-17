@@ -34,8 +34,8 @@ To develop or test you'll need to have installed the following:
 * [Python](https://www.python.org/) (including python-pip)
 * [Ansible](https://www.ansible.com/)
 * [Molecule](http://molecule.readthedocs.io/)
-* [Libvirt](https://libvirt.org/) (If you test a system other than Linux)
-* [Vagrant](https://www.vagrantup.com/downloads.html) (If you test a system other than Linux)
+* [Libvirt](https://libvirt.org/) (linux scenario only)
+* [Vagrant](https://www.vagrantup.com/downloads.html) (linux scenario only)
 
 Testing with Docker
 -------------------
@@ -44,37 +44,31 @@ Testing with Docker
 # Install requirements
 pip install -r requirements-dev.txt
 
-# Test ansible role with ubuntu 22.04
+# Test ansible role with ubuntu 24.04
 molecule test
 
-# Test ansible role with ubuntu 20.04
-image=ansible-ubuntu:20.04 molecule test
+# Test ansible role with ubuntu 26.04
+image=ansible-ubuntu:26.04 molecule test
 
 # Test ansible role with alpine latest
 image=ansible-alpine:latest molecule test
 
-# Create centos 7 instance
-image=ansible-centos:7 molecule create
+# Create rockylinux 9 instance
+image=ansible-rockylinux:9 molecule create
 
-# Apply role on centos 7 instance
-image=ansible-centos:7 molecule converge
+# Apply role on rockylinux 9 instance
+image=ansible-rockylinux:9 molecule converge
 
-# Launch tests on centos 7 instance
-image=ansible-centos:7 molecule verify
+# Launch tests on rockylinux 9 instance
+image=ansible-rockylinux:9 molecule verify
 ```
 
 Testing with Vagrant and Libvirt
 --------------------------------
 
 ```shell
-# Test ansible role with FreeBSD
-molecule test -s freebsd
-
-# Test ansible role with OpenBSD
-molecule test -s openbsd
-
-# Test ansible role with Windows
-molecule test -s windows
+# Test ansible role with ubuntu 22.04
+molecule test -s linux
 ```
 
 License
