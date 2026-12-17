@@ -1,4 +1,5 @@
 ---
-- hosts: localhost
+- name: Test kubectl role
+  hosts: localhost
   roles:
     - diodonfrost.kubectl
