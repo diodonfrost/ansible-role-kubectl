@@ -4,7 +4,7 @@
 - name: Linux | Get the latest kubectl published full release for the repository
   ansible.builtin.uri:
     url: https://dl.k8s.io/release/stable.txt
-    return_content: yes
+    return_content: true
   retries: 3
   delay: 5
   register: kubectl_latest_version
@@ -31,8 +31,8 @@
 
 - name: Linux | Install kubectl
   ansible.builtin.get_url:
-    url: "https://dl.k8s.io/release/{{ kubectl_version_to_install }}/bin/linux/amd64/kubectl"
+    url: "{{ _kubectl_url }}"
     dest: "{{ kubectl_path }}"
     mode: u+x,g+x,o+x
-    checksum: "{{ ('sha256:https://dl.k8s.io/release/' ~ kubectl_version_to_install ~ '/bin/linux/amd64/kubectl.sha256') if kubectl_checksum_verify else omit }}"
+    checksum: "{{ ('sha256:' ~ _kubectl_url ~ '.sha256') if kubectl_checksum_verify else omit }}"
   when: kubectl_version_to_install not in kubectl_installed_version.stdout | default('empty')
