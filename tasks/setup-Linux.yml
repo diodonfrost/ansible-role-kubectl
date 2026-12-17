@@ -34,5 +34,5 @@
     url: "{{ _kubectl_url }}"
     dest: "{{ kubectl_path }}"
     mode: u+x,g+x,o+x
-    checksum: "{{ ('sha256:' ~ _kubectl_url ~ '.sha256') if kubectl_checksum_verify else omit }}"
+    checksum: "{{ ('sha256:' ~ _kubectl_url ~ '.sha256') if kubectl_checksum_verify | bool else omit }}"
   when: kubectl_version_to_install not in kubectl_installed_version.stdout | default('empty')
